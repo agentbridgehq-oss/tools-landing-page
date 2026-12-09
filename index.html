@@ -91,6 +91,7 @@ const tools = [
     desc: 'See what unanswered calls are costing your practice — and what a voice agent could give back. 28% of healthcare calls go unanswered.',
     tags: ['high', 'low'],
     url: 'dental-voice/index.html',
+    repo: 'tools-dental-voice',
     category: 'voice'
   },
   {
@@ -99,6 +100,7 @@ const tools = [
     desc: 'Figure out where your AI system sits under the EU AI Act, what you need to document, and what you\'re really exposed to before enforcement hits August 2, 2026.',
     tags: ['high', 'med'],
     url: 'eu-ai-act/index.html',
+    repo: 'tools-eu-ai-act',
     category: 'compliance'
   },
   {
@@ -107,6 +109,7 @@ const tools = [
     desc: 'Know if a haul job is actually profitable — after fuel, deadhead, tolls, and landfill time — before you commit to it.',
     tags: ['high', 'low'],
     url: 'dump-trailer/index.html',
+    repo: 'tools-dump-trailer',
     category: 'field'
   }
 ];
@@ -143,6 +146,14 @@ function setFilter(tag) {
   render();
 }
 
+function toolHref(t) {
+  // On GitHub Pages each tool lives in its own repo; locally they are sibling folders.
+  if (location.hostname.endsWith('github.io')) {
+    return 'https://' + location.hostname + '/' + t.repo + '/';
+  }
+  return t.url;
+}
+
 function render() {
   const q = search.value.toLowerCase();
   grid.innerHTML = '';
@@ -167,7 +178,7 @@ function render() {
       <div class="meta">
         ${t.tags.map(tag => `<span class="pill-tag ${tag}">${tagLabels[tag]}</span>`).join('')}
       </div>
-      <a class="btn" href="${t.url}" target="_blank" rel="noopener noreferrer">Open the calculator</a>
+      <a class="btn" href="${toolHref(t)}" target="_blank" rel="noopener noreferrer">Open the calculator</a>
     `;
     grid.appendChild(card);
   });
